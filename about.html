@@ -40,10 +40,10 @@
                                 aria-hidden="true"></i> Our Teams <i class="fa-solid fa-chevron-down menu-arrow"
                                 aria-hidden="true"></i></a>
                         <ul class="submenu">
-                            <li><a href="about.html?team=directors">Directors</a></li>
-                            <li><a href="about.html?team=solicitors">Solicitors</a></li>
-                            <li><a href="about.html?team=TeamB">Team B</a></li>
-                            <li><a href="about.html?team=TeamC">Team C</a></li>
+                            <li><a href="about.html?team=directors#meet-the-team">Directors</a></li>
+                            <li><a href="about.html?team=solicitors#meet-the-team">Solicitors</a></li>
+                            <li><a href="about.html?team=TeamB#meet-the-team">Team B</a></li>
+                            <li><a href="about.html?team=TeamC#meet-the-team">Team C</a></li>
                         </ul>
                     </li>
                     <li><a href="contact-us.html"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact Us</a>
@@ -87,11 +87,12 @@
                 </div>
             </div>
             <div class="row">
-                <div class="column button-container"><button class="cat-button"
-                        onclick="openTeam('directors')">Directors</button><button class="cat-button"
-                        onclick="openTeam('solicitors')">Solicitors</button><button class="cat-button"
-                        onclick="openTeam('TeamB')">Team B</button><button class="cat-button"
-                        onclick="openTeam('TeamC')">Team C</button></div>
+                <div class="column button-container" id="meet-the-team">
+                    <button class="cat-button" onclick="openTeam('directors')">Directors</button>
+                    <button class="cat-button" onclick="openTeam('solicitors')">Solicitors</button>
+                    <button class="cat-button" onclick="openTeam('TeamB')">Team B</button>
+                    <button class="cat-button" onclick="openTeam('TeamC')">Team C</button>
+                </div>
             </div>
             <div class="row">
                 <div class="column card-container">
