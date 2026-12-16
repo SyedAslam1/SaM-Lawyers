@@ -20,7 +20,11 @@ function displayItems(items) {
         teamsList.append(card);
     });
 }
-function openTeam(name) { window.location.href = 'about.html?team=' + encodeURIComponent(name); }
+
+
+
+
+function openTeam(name) { window.location.href = 'about.html?team=' + encodeURIComponent(name) + '#meet-the-team'; }
 function loadPage() {
     if (typeof teams === 'undefined') return;
     if (teamName === 'all') displayItems(Object.values(teams).flat());
@@ -28,3 +32,24 @@ function loadPage() {
     else displayItems([]);
 }
 loadPage();
+
+
+function highlightSelectedButton() {
+
+    const buttons = document.querySelectorAll('.cat-button');
+
+    buttons.forEach(button => {
+
+        const buttonTeam = button.getAttribute('onclick');
+
+        if (buttonTeam.includes(`'${teamName}'`)) {
+            button.classList.add('selected');
+        } else {
+            button.classList.remove('selected');
+        }
+
+    });
+
+}
+
+highlightSelectedButton();
