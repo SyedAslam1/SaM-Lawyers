@@ -96,7 +96,7 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
     outline: 3px solid goldenrod;
-    outline-offset: 3px
+    outline-offset: 3px;
 }
 
 /* Navigation */
@@ -498,10 +498,27 @@ nav li>a:hover {
     width: auto;
     min-width: 90px;
     margin: 0;
-    border-radius: 6px
+    border-radius: 6px;
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    border: none;
+    cursor: pointer;
+
+}
+
+
+
+.cat-button.selected {
+    background-color: goldenrod;
+    color: var(--primary-color);
 }
 
 .cat-button:hover {
+    background: goldenrod;
+    color: var(--primary-color)
+}
+
+.cat-button:active {
     background: goldenrod;
     color: var(--primary-color)
 }
