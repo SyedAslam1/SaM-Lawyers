@@ -1,0 +1,860 @@
+/* Mobile-first styles */
+:root {
+    --primary-color: #000126;
+    --text-color-primary: #fff;
+    --text-color-sec: #000;
+    --light-color: #6f8faf;
+    --secondary-color: #f3f4f6;
+    --secondary-color-2: goldenrod
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #fff;
+    background: var(--primary-color);
+    border: 1px solid #000;
+    border-radius: 20px;
+    margin: auto;
+    padding: 0;
+    max-width: 1400px
+}
+
+header,
+section,
+footer {
+    width: 100%
+}
+
+.row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px
+}
+
+.column {
+    flex: 1;
+    min-width: 0;
+    padding: 1rem
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.15
+}
+
+h2 {
+    font-size: 1.625rem;
+    text-align: center;
+    text-decoration: underline;
+    color: var(--text-color-primary)
+}
+
+h3 {
+    font-size: 1.375rem;
+    text-align: center;
+    color: var(--text-color-primary)
+}
+
+h4 {
+    margin: 0;
+    padding: 8px;
+    text-align: center;
+    border: 1px solid #000;
+    background: #008000
+}
+
+p {
+    color: var(--text-color-primary)
+}
+
+a,
+button,
+input,
+textarea,
+select {
+    font: inherit
+}
+
+button {
+    cursor: pointer
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid goldenrod;
+    outline-offset: 3px
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    flex-direction: column;
+    background: var(--secondary-color);
+    border-radius: 20px 20px 0 0;
+    position: relative
+}
+
+#logo {
+    display: flex;
+    align-items: center;
+    padding: 5px 20px;
+    border-bottom: 1px solid #d1d5db;
+    position: relative
+}
+
+.brand-link {
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 4rem;
+    color: var(--primary-color);
+    line-height: 1
+}
+
+.brand-link-S,
+.brand-link-M {
+    color: var(--secondary-color-2)
+}
+
+.brand-link:hover {
+    color: royalblue
+}
+
+.brand-link:hover .brand-link-S,
+.brand-link:hover .brand-link-M {
+    color: var(--primary-color)
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 0;
+    font-size: .75rem;
+    font-weight: 600;
+    margin-left: 0;
+    padding-left: 0;
+}
+
+.brand-text a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: .75rem
+}
+
+.brand-text:hover a {
+    color: goldenrod
+}
+
+.burger {
+    margin-left: auto
+}
+
+.burger-button {
+    width: auto;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--primary-color);
+    font-size: 2rem;
+    padding: .3rem .6rem
+}
+
+.burger-button:hover {
+    background: var(--secondary-color-2)
+}
+
+.menu {
+    display: none;
+    align-self: stretch
+}
+
+.menu.active {
+    display: block
+}
+
+nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0
+}
+
+nav li {
+    border-bottom: 1px solid var(--primary-color)
+}
+
+nav a {
+    display: block;
+    color: var(--primary-color);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: .5rem
+}
+
+.brand-text a {
+    margin-left: -1rem;
+}
+
+nav li>a:hover {
+    color: var(--secondary-color-2);
+    background: var(--primary-color);
+    border-radius: 10px
+}
+
+.has-submenu {
+    position: relative
+}
+
+.submenu {
+    display: none;
+    padding-left: 1.5rem
+}
+
+.submenu.active {
+    display: flex
+}
+
+.submenu-toggle {
+    display: flex;
+    align-items: center;
+    gap: .3rem;
+    width: 100%
+}
+
+.menu-arrow {
+    margin-left: auto
+}
+
+.submenu-toggle[aria-expanded="true"] .menu-arrow {
+    transform: rotate(180deg)
+}
+
+/* Hero */
+.hero {
+    position: relative;
+    height: 50vh;
+    min-height: 320px;
+    overflow: hidden
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease, visibility 1s
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.2)
+}
+
+.slide.active img {
+    animation: zoomOut 5s linear forwards
+}
+
+@keyframes zoomOut {
+    from {
+        transform: scale(1.2)
+    }
+
+    to {
+        transform: scale(1)
+    }
+}
+
+.slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .55);
+    z-index: 1
+}
+
+.slide-content {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 45px;
+    color: #fff;
+    z-index: 2
+}
+
+.slide-content h1 {
+    margin: 0 0 10px
+}
+
+.slide-content p {
+    margin: 0 0 15px
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background: var(--secondary-color-2);
+    color: var(--primary-color);
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 700
+}
+
+.btn:hover {
+    background: var(--primary-color);
+    color: var(--secondary-color-2)
+}
+
+.slider-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10
+}
+
+.dot {
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .6);
+    transition: width .3s, background .3s
+}
+
+.active-dot {
+    width: 30px;
+    border-radius: 20px;
+    background: var(--secondary-color-2)
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .slide,
+    .slide img,
+    .dot {
+        transition: none !important;
+        animation: none !important
+    }
+}
+
+.tel {
+    color: var(--text-color-primary);
+    text-decoration: underline
+}
+
+.desk-cen {
+    text-align: center
+}
+
+/* Services and teams share a flex container, but NOT card appearance */
+.card-container {
+    min-width: 0
+}
+
+.card-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center
+}
+
+.card-grid-box {
+    min-width: 0;
+    box-sizing: border-box
+}
+
+/* Service tiles */
+.service-card {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 calc(50% - 6px);
+    background: var(--secondary-color);
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .15);
+    transition: transform .3s, box-shadow .3s;
+    padding: 15px 10px
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .25)
+}
+
+.service-card img {
+    width: min(100%, 150px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 8px auto
+}
+
+.service-card h3 {
+    color: var(--primary-color);
+    font-size: 1.125rem;
+    margin: 8px 0;
+    text-align: center;
+    overflow-wrap: anywhere
+}
+
+.service-card p {
+    color: var(--text-color-sec);
+    font-size: .9375rem;
+    line-height: 1.5;
+    margin: 0 0 10px;
+    flex-grow: 1
+}
+
+.service-card .card-grid-box-p {
+    text-align: right;
+    font-weight: 700;
+    font-size: .875rem;
+    flex-grow: 0;
+    margin-top: auto
+}
+
+/* Team profile cards: independent sizing and images */
+.team-card {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 100%;
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .15);
+    transition: transform .3s
+}
+
+.team-card:hover {
+    transform: translateY(-5px)
+}
+
+.team-card img {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 12px
+}
+
+.team-card h3 {
+    color: var(--primary-color);
+    margin: 8px 0;
+    font-size: 1.375rem
+}
+
+.team-card p {
+    color: var(--primary-color);
+    margin: 0;
+    text-align: center
+}
+
+/* Category buttons */
+.button-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px
+}
+
+.cat-button {
+    font-size: .875rem;
+    font-weight: bold;
+    padding: 10px;
+    flex: 0 1 auto;
+    width: auto;
+    min-width: 90px;
+    margin: 0;
+    border-radius: 6px
+}
+
+.cat-button:hover {
+    background: goldenrod;
+    color: var(--primary-color)
+}
+
+/* Contact form */
+.contact-form-panel {
+    max-width: 900px;
+    margin: 12px auto 25px;
+    background: var(--secondary-color);
+    border-top: 6px solid var(--secondary-color-2);
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+    padding: 22px 18px
+}
+
+.contact-form-panel h2 {
+    color: var(--primary-color);
+    margin: 0 0 8px;
+    text-decoration: none
+}
+
+.contact-form-panel .form-intro {
+    color: #334155;
+    text-align: center;
+    margin: 0 0 20px
+}
+
+.contact-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px
+}
+
+.contact-form .form-field {
+    flex: 0 0 100%;
+    min-width: 0
+}
+
+.contact-form label {
+    display: block;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 6px
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    display: block;
+    width: 100%;
+    padding: 13px 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: 9px;
+    background: #fff;
+    color: #111827;
+    font-size: 1rem;
+    transition: border-color .2s, box-shadow .2s
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: goldenrod;
+    box-shadow: 0 0 0 3px rgba(218, 165, 32, .25)
+}
+
+.contact-form textarea {
+    min-height: 150px;
+    resize: vertical
+}
+
+.contact-form .full-width {
+    flex-basis: 100%
+}
+
+.contact-form .submit-container {
+    margin: 0
+}
+
+.contact-form button[type="submit"] {
+    width: 100%;
+    padding: 14px 24px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--primary-color);
+    color: #fff;
+    font-weight: 700;
+    transition: transform .2s, background .2s
+}
+
+.contact-form button[type="submit"]:hover {
+    background: #a87913;
+    transform: scale(1.02)
+}
+
+/* Other page sections */
+.contact-details {
+    text-align: center;
+    background: var(--light-color);
+    color: #fff;
+    border-radius: 20px;
+    margin: 0 .5rem;
+    overflow-wrap: anywhere
+}
+
+.contact-details p {
+    text-align: center
+}
+
+.contact-details a {
+    color: #fff
+}
+
+.icons a {
+    color: var(--secondary-color-2);
+    font-size: 3rem;
+    text-decoration: none
+}
+
+.icons a:hover {
+    color: var(--primary-color)
+}
+
+.tyt {
+    text-align: center
+}
+
+.contact-us-img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%
+}
+
+.pledge-txt {
+    line-height: 2rem;
+    color: #fff
+}
+
+.contact-us-txt {
+    font-weight: 700
+}
+
+.banner-photo {
+    min-height: 30vh;
+    background-size: cover;
+    background-position: center
+}
+
+/* Footer */
+footer {
+    margin: 8px 0 2px;
+    padding: 1rem 0;
+    background: var(--secondary-color);
+    border-radius: 0 0 20px 20px;
+    
+}
+
+footer p {
+    padding: 0 1rem;
+    text-align: center;
+    margin: 0;
+    color: var(--primary-color)
+}
+
+.footer-buttons-row {
+    display: flex;
+    flex-direction: row;
+    gap: 1px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 30;
+    background: var(--secondary-color)
+}
+
+.footer-button-column {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    margin: 0
+}
+
+.footer-buttons {
+    width: 100%;
+    padding: 1rem .2rem;
+    margin: 0;
+    border: 0;
+    font-size: 1rem;
+    transition: transform .2s, background .2s
+}
+
+.footer-buttons:hover {
+    transform: scale(1.05);
+    background: var(--primary-color);
+    color: var(--secondary-color-2)
+}
+
+body{
+    margin-bottom: 55px;
+}
+
+
+
+/* ==================================================
+   QUICK CONTACT SECTION
+================================================== */
+
+.quick-contact {
+    background-color: var(--primary-color);
+    padding: 40px 15px;
+}
+
+/* Left Column */
+
+.quick-contact-info {
+    padding: 20px;
+}
+
+.quick-contact-info h2 {
+    color: var(--secondary-color-2);
+    text-align: left;
+    text-decoration: none;
+    margin-top: 0;
+}
+
+.quick-contact-info p {
+    color: var(--text-color-primary);
+    line-height: 1.7;
+}
+
+/* Contact Details */
+
+.quick-contact-details {
+    margin-top: 25px;
+}
+
+.quick-contact-details p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quick-contact-details i {
+    color: var(--secondary-color-2);
+    font-size: 1.3rem;
+}
+
+.quick-contact-details a {
+    color: var(--text-color-primary);
+    text-decoration: none;
+}
+
+.quick-contact-details a:hover {
+    color: var(--secondary-color-2);
+}
+
+/* Form Container */
+
+.quick-contact-form {
+    background-color: var(--secondary-color);
+    border-radius: 15px;
+    padding: 25px 20px;
+    border-top: 5px solid var(--secondary-color-2);
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.quick-contact-form h3 {
+    color: var(--primary-color);
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* Form Layout */
+
+.quick-contact-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.quick-contact-form form > div {
+    width: 100%;
+    margin: 0;
+}
+
+/* Labels */
+
+.quick-contact-form label {
+    display: block;
+    color: var(--primary-color);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* Input Fields */
+
+.quick-contact-form input,
+.quick-contact-form select {
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    background-color: #fff;
+    color: var(--primary-color);
+
+    font-size: 1rem;
+}
+
+/* Input Focus */
+
+.quick-contact-form input:focus,
+.quick-contact-form select:focus {
+    outline: none;
+    border-color: var(--secondary-color-2);
+
+    box-shadow: 0 0 0 3px rgba(218, 165, 32, 0.2);
+}
+
+/* Submit Button */
+
+.quick-contact-form button {
+    width: 100%;
+    padding: 14px;
+
+    background-color: var(--primary-color);
+    color: var(--text-color-primary);
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 1rem;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: transform 0.3s ease,
+                background-color 0.3s ease;
+}
+
+.quick-contact-form button:hover {
+    background-color: var(--secondary-color-2);
+    color: var(--primary-color);
+    transform: scale(1.03);
+}
+
+.quick-contact-form button i {
+    margin-left: 8px;
+}

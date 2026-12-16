@@ -1,0 +1,601 @@
+/* root styles using variables */
+
+:root {
+    --primary-color: #000126; /* global scope */
+    --text-color-primary: #fff; /* text colour */
+    --text-color-sec: #000; /* text colour */
+    --light-color: #6f8faf;
+  }
+
+/* Style for Website */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.2rem;
+    color: #000;
+    background-color: var(--primary-color);
+    border: 1px solid #000;
+    border-radius: 20px;
+    box-shadow: 8px #000;
+    
+
+    margin: auto;
+    padding: 0;
+
+    max-width: 1200px;
+}
+
+/* Box Structure Styles */
+header, section, footer {
+    width: 100%;
+    /* box-shadow: inset 0.2em 0.2em 0.2em 0 #d1d5db, inset -0.2em -0.2em 0.2em 0 #000; */
+}
+
+.row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.column{
+    flex: 1;
+    padding: 1rem;
+}
+
+
+/* navigation Styles */
+
+nav {
+    display: flex;
+    flex-direction: column;
+    background-color: #f3f4f6;
+    border-bottom: #d1d5db;
+    border-top-right-radius: 20px;
+    border-top-left-radius: 20px;
+    /* box-shadow: inset 0.2em 0.2em 0.2em 0 rgba(255,255,255,0.5), inset -0.2em -0.2em 0.2em 0 rgba(0,0,0,0.5); */
+    /* extra styling for burger button */
+    overflow: hidden;
+    transition: height 0.5s;
+}
+
+#logo {
+    display: flex;
+
+    border-bottom: 1px solid #d1d5db;
+
+    /* extra styling for burger button */
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 20px;
+}
+
+.brand-link {
+    text-decoration: none;
+    font-family: "Bangers, system-ui";
+    color: var(--primary-color);
+    font-size: 3rem;
+}
+
+.brand-link-S {
+    color: darkcyan;
+}
+
+.brand-link-M {
+    color: #990000;
+}
+
+nav a:hover {
+    color: #1df500;
+}
+
+.navigation {
+    align-self: stretch;
+    /*burger menu styles */
+    display: none;
+}
+
+ /*burger menu styles */
+ .navigation.active{
+    display: block;
+ }
+
+ .navigation.deactive{
+    display: none;
+ }
+
+nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    border-bottom: 1px solid #333;
+}
+
+nav a {
+    text-decoration: none;
+    color: #008000;
+    font-weight: 500;
+    font-size: 1.5rem;
+
+    display: inline-block;
+}
+
+nav ul li a { 
+    display: inline-block;
+    width: 100%; 
+    text-decoration: none;
+}
+
+
+
+
+
+
+
+
+
+/* Hero Banner */
+
+.banner-photo{
+    min-height: 250px;
+    margin: 2px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    /* box-shadow: inset 0.2em 0.2em 0.2em 0 rgba(255,255,255,0.5), inset -0.2em -0.2em 0.2em 0 rgba(0,0,0,0.5); */
+}
+
+.banner-text{
+    color: #000;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    max-width: 250px;
+}
+
+.banner-content{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* Headings, Paragraphs */
+h2 {
+    text-align: center;
+    font-size: 2rem;
+    text-decoration: underline;
+}
+
+h4 {
+    margin: 0;
+    padding: 8px;
+    text-align: center;
+    border: 1px solid #000;
+    background-color: #008000;
+}
+
+p {
+    text-align: justify;
+}
+
+/* Contact Details Styles */
+.contact-details{
+    text-align: center;
+    background-color: #f3f4f6;
+    color: #333;
+    /* box-shadow: inset 0.2em 0.2em 0.2em 0 rgba(255,255,255,0.5), inset -0.2em -0.2em 0.2em 0 rgba(0,0,0,0.5); */
+}
+
+.icons a {
+    color: #008000;
+    font-size: 3rem;
+    text-decoration: none;
+}
+
+.icons a:hover{
+    color:aqua ;
+}
+
+/* Footer Styles */
+footer {
+    margin: 2px 0;
+    padding: 1rem 0;
+    background-color: #f3f4f6;
+    color: #333;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+footer p {
+    margin: 0;
+    padding: 0 1rem;
+    text-align: center;
+    
+}
+
+/* Responsive Images */
+img{
+    display: block;
+    width: 100%;
+    height: auto
+}
+
+  /* ==================================================
+     IMAGE GALLERY
+  ================================================== */
+  
+  .image-container {
+    align-content: center;
+  }
+  
+  .image-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+  
+  .image-grid > div {
+    flex: 0 0 100%;
+    height: 180px;
+    overflow: hidden;
+  }
+  
+  .image-grid > div > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+
+  /* ==================================================
+   Video GALLERY
+================================================== */
+
+.video-container{
+    align-content: center;
+  }
+  
+  .video-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+  
+  /* Individual tile */
+  
+  .video-grid-box {
+    flex: 0 0 100%;
+    height: 250px;
+    overflow: hidden;
+    align-content: center;
+  }
+
+ 
+
+  
+ /* =========================
+   RESPONSIVE TABLE
+========================= */
+
+.table-container {
+    width: 100%;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+th,
+td {
+    padding: 0.5rem;
+    border: 1px solid #fff;
+    font-size: 0.8rem;
+    word-wrap: break-word;
+}
+
+th {
+    background-color: #96d4d4;
+}
+
+td {
+    background-color: aqua;
+}
+
+/* Contact Form Styles */
+
+form > div {
+    margin: 15px 0;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px;
+}
+
+#interest {
+    padding: 10px;
+}
+
+button {
+    margin: 10px auto;
+    width: 100%;
+    padding: 10px;
+}
+
+.tyt {
+    text-align: center;
+}
+
+
+.button-hp{
+    display: flex;
+    margin: auto;
+    justify-content: center;
+    width: 250px;
+    background-color: #008000;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.5rem;
+    /* box-shadow: inset 0.2em 0.2em 0.2em 0 rgba(255,255,255,0.5), inset -0.2em -0.2em 0.2em 0 rgba(0,0,0,0.5); */
+    border-radius: 10px;
+}
+
+
+.burger > .line {
+    width: 35px;
+    height: 5px;
+    background-color: #008000;
+    margin: 8px 0;
+}
+
+.burger > .line:hover{
+    background-color: #ff0000;
+}
+
+/* styling for icon */
+/* .burger > .bgb {
+    font-size: 1.8rem;
+    margin: 10px;
+} */
+
+.burger-button{
+    border-radius: 10px;
+    font-size: 1.8rem;
+    margin: 2px;
+    border: none;
+    color: #008000;
+}
+
+.burger > .burger-button:hover{
+    color: #ff0000;
+    background-color: #008000;
+    
+}
+
+/* favourite button styles */
+.remove-btn {
+    background-color: #cc0000;
+}
+
+.remove-btn:hover {
+    background-color: #990000;
+}
+
+
+/* Video Styles */
+
+.video-container {
+    display: flex;
+    justify-content: center;
+}
+
+video{
+    width: 100%;
+    height: auto;
+    max-width: 1200px;
+}
+
+ /* ==================================================
+   Button Container
+================================================== */
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 5px;
+    margin: 0;
+}
+
+.cat-button {
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 10px 0;
+    width: 20%;
+    min-width: 90px;
+    margin-top: 0;
+}
+
+
+ /* ==================================================
+   Display Card
+================================================== */
+
+.card-container{
+    align-content: center;
+    border: 1px solid #000;
+}
+
+.card-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+ /* Individual tile */
+  
+.card-grid-box {
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    transition: 0.3s;
+    padding-bottom: 15px;
+    width: 350px;
+    border: 1px solid #000;
+    
+}
+
+.card-grid-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+.card-grid-box h3 {
+    text-align: center;
+    padding: 15px;
+    color: #008000;
+    margin: 0;
+}
+
+.card-grid-box img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-grid-box p {
+    padding: 15px;
+    flex-grow: 1;
+    line-height: 1.5;
+    margin: 0;
+    color: #444;
+}
+
+.button-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 5px 15px;
+}
+
+.button-row button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.button-row button:first-child {
+    background-color: #008000;
+    color: #fff;
+}
+
+.button-row button:first-child:hover {
+    background-color: blue;
+}
+
+.button-row .fav-btn {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.button-row .fav-btn:hover {
+    background-color: #ff0000;
+}
+
+
+.button-row .rem-btn {
+    background-color: #ff0000;
+    color: white;
+}
+
+.button-row .rem-btn:hover {
+    background-color: #008000;
+}
+
+
+ /* ==================================================
+   Week 4 session 2
+================================================== */
+
+
+.currentPage {
+    background-color: #f9d3b4;
+}
+.currentPage a {
+   color: #000;
+}
+#myTestEvent {
+    display: inline-block;
+    padding: 5px 10px;
+    border: 1px solid #888;
+    border-radius: 8px;
+    color: #000;
+    background-color: #1df500;
+}
+.colPicker {
+    background-color: #fff;
+    border: 1px dashed #ccc;
+    padding: 2px;
+    color: #000;
+}
+.colPicker:hover {
+    cursor: pointer;
+}
+.redBack {
+    background-color: #be1c26;
+}
+.greenBack {
+    background-color: #398d38;
+}
+.blueBack {
+    background-color: #163b59;
+    color: #fff;
+}
+  
+.reset{
+    background-color: #fff;
+}
+.error {
+    color: #be1c26;
+    font-weight: bold;
+}
+#msg {
+    text-align: center;
+    font-size: 1.5rem;
+}
+  
+
+.content {
+    width: 500px;
+    height: 500px;
+    border: 1px solid black;
+    margin-bottom: 25px;
+}
+  
+.content img {
+    width: 50%;
+    height: 50%;
+    object-fit: cover;
+}

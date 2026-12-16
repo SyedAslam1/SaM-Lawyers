@@ -1,0 +1,195 @@
+/* Loaded at 720px and above: tablet first */
+body {
+    font-size: 1rem
+}
+
+.row {
+    flex-direction: row
+}
+
+h2 {
+    font-size: 1.875rem
+}
+
+h3 {
+    font-size: 1.5rem
+}
+
+.hero {
+    height: 65vh
+}
+
+.slide-content {
+    max-width: 600px;
+    left: 50px;
+    bottom: 55px
+}
+
+.slide-content h1 {
+    font-size: clamp(2.25rem, 4vw, 3.5rem)
+}
+
+.service-card {
+    flex-basis: calc(33.333% - 8px)
+}
+
+.team-card {
+    flex-basis: calc(50% - 6px)
+}
+
+.contact-form .form-field:not(.full-width) {
+    flex-basis: calc(50% - 8px)
+}
+
+.contact-form-panel {
+    padding: 30px
+}
+
+.footer-buttons-row {
+    display: none
+}
+
+footer p {
+    margin-bottom: 0
+}
+
+body {
+    padding-bottom: 0
+}
+
+.cat-button {
+    font-size: 1rem
+}
+
+body{
+    margin-bottom: 0;
+}
+
+@media(min-width:1024px) {
+    body {
+        font-size: 1.125rem
+    }
+
+    h2 {
+        font-size: 2.25rem
+    }
+
+    h3 {
+        font-size: 1.75rem
+    }
+
+    nav {
+        flex-direction: row;
+        align-items: center
+    }
+
+    #logo {
+        flex: 1;
+        justify-content: flex-start;
+        padding-left: 2rem;
+        border: 0
+    }
+
+    .burger {
+        display: none
+    }
+
+    .menu,
+    .menu.active {
+        display: flex;
+        flex: 3;
+        justify-content: flex-end;
+        align-items: center
+    }
+
+    .menu>ul {
+        flex-direction: row;
+        gap: 1rem;
+        align-items: center
+    }
+
+    .menu>ul>li {
+        border: 0
+    }
+
+    .menu>ul>li>a {
+        font-size: 1rem;
+        white-space: nowrap
+    }
+
+    .has-submenu .submenu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        min-width: 200px;
+        padding: 8px;
+        background: var(--secondary-color);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, .2);
+        border-radius: 8px;
+        z-index: 20;
+        flex-direction: column
+    }
+
+    .has-submenu:hover .submenu,
+    .has-submenu:focus-within .submenu {
+        display: flex
+    }
+
+    nav {
+        overflow: visible
+    }
+
+    .hero {
+        height: 74vh
+    }
+
+    .slide-content {
+        left: 60px;
+        bottom: 60px
+    }
+
+    .service-card {
+        flex-basis: calc(20% - 10px)
+    }
+
+    .team-card {
+        flex-basis: calc(25% - 9px)
+    }
+
+    .contact-form-panel {
+        padding: 36px
+    }
+
+    body{
+        margin-bottom: 0;
+    }
+}
+
+
+
+
+/* ==================================================
+   QUICK CONTACT SECTION - TABLET / DESKTOP
+================================================== */
+
+.quick-contact {
+    padding: 60px 30px;
+}
+
+.quick-contact > .row {
+    align-items: center;
+    gap: 40px;
+}
+
+.quick-contact-info {
+    flex: 1;
+}
+
+.quick-contact-form {
+    flex: 1;
+    max-width: 500px;
+}
+
+.quick-contact-info h2 {
+    font-size: 2.25rem;
+}
